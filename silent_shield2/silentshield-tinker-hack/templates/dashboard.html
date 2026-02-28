@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Silent Shield | Admin</title>
+    <style>
+        body { background: #1a1a1a; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; }
+        .header { border-bottom: 2px solid #c0392b; padding-bottom: 10px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .log-card { background: #262626; border-left: 5px solid #c0392b; padding: 15px; margin-bottom: 15px; border-radius: 4px; }
+        .btn { padding: 8px 15px; border-radius: 4px; border: none; cursor: pointer; text-decoration: none; font-weight: bold; }
+        .btn-export { background: #27ae60; color: white; }
+        .btn-update { background: #c0392b; color: white; margin-top: 10px; }
+        input[type="text"] { background: #333; border: 1px solid #444; color: white; padding: 8px; width: 300px; border-radius: 4px; }
+        .meta { color: #888; font-size: 0.9em; margin-bottom: 10px; }
+        a.map-link { color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛡️ SILENT SHIELD LOGS</h1>
+        <a href="/export" class="btn btn-export">Download CSV (Local Backup)</a>
+    </div>
+
+    {% for log in logs %}
+    <div class="log-card">
+        <div class="meta">{{ log[5] }} | Event ID: #SS-{{ log[0] }}</div>
+        <strong>Type: {{ log[1] }}</strong><br>
+        Location: <a href="https://www.google.com/maps?q={{ log[2] }},{{ log[3] }}" target="_blank" class="map-link">📍 {{ log[2] }}, {{ log[3] }}</a>
+        <form method="POST" style="margin-top: 15px;">
+            <input type="hidden" name="id" value="{{ log[0] }}">
+            <input type="text" name="notes" value="{{ log[4] }}" placeholder="Add context/notes...">
+            <button type="submit" class="btn btn-update">Update Note</button>
+        </form>
+    </div>
+    {% endfor %}
+</body>
+</html>
